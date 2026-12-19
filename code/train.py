@@ -1,4 +1,4 @@
-"""Train a small Llama-style model on tokenized Chinese text."""
+"""Train a small Llama-style language model on a tokenised byte stream."""
 import argparse
 import json
 import math

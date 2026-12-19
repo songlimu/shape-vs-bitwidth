@@ -1,7 +1,10 @@
 """Offline analysis of the full English shape-vs-bitwidth study (2026-12-18).
 
-Reads analysis_20261218/eval_summary_all.json (old+new merged) and the
-extracted old/new backups; writes analysis_results.json and prints a report.
+Reads data/eval_summary_all.json and data/eval_holdout_all.json; writes
+analysis_results.json and prints a report. The auxiliary sections 7-9 also
+read raw backup folders (analysis/old, analysis/new) when present; these
+folders are not part of the public bundle and those sections are skipped
+when the folders are absent.
 Pre-registered estimators (规模轴执行方案.md 2026-12-12):
   E_S = std(ddof=1) of per-shape seed-mean 8-bit row loss
   E_B = mean_seed[ mean_s(L4 - L8) ]
@@ -17,6 +20,8 @@ import random
 import statistics as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(os.path.dirname(HERE), "data")
+# Optional raw backup folders (old/ and new/) are not included in the public bundle.
 OLD = os.path.join(HERE, "old")
 NEW = os.path.join(HERE, "new")
 
@@ -28,7 +33,7 @@ LADDER = {
 }
 SUB_TRIPLE = ["e1_d11", "e1_d32", "e1_d96"]
 
-raw = json.load(open(os.path.join(HERE, "eval_summary_all.json"), encoding="utf-8"))
+raw = json.load(open(os.path.join(DATA_DIR, "eval_summary_all.json"), encoding="utf-8"))
 ded = {}
 for r in raw:
     if r.get("layout") != "row":
@@ -265,7 +270,7 @@ for b in (2000.0, 4000.0):
 print("\n" + "=" * 70)
 print("6) Holdout windows (budget 2000, row) vs primary")
 print("=" * 70)
-hraw = json.load(open(os.path.join(HERE, "eval_holdout_all.json"), encoding="utf-8"))
+hraw = json.load(open(os.path.join(DATA_DIR, "eval_holdout_all.json"), encoding="utf-8"))
 hded = {}
 for r in hraw:
     if r.get("layout") != "row":
@@ -309,7 +314,8 @@ print("7) Subword contrast (BPE vocab 1024, 1M shapes, 2B subword tokens)")
 print("=" * 70)
 sub_root = os.path.join(OLD, "results_subword")
 sub = collections.defaultdict(lambda: collections.defaultdict(dict))
-for run in sorted(os.listdir(sub_root)):
+sub_names = sorted(os.listdir(sub_root)) if os.path.isdir(sub_root) else []
+for run in sub_names:
     rdir = os.path.join(sub_root, run)
     if not os.path.isdir(rdir): continue
     shape = run.split("_sub_")[0]
@@ -352,7 +358,8 @@ print("8) Fixed 2000-step arm (10M, 5 shapes x 3 seeds, train 2000 steps)")
 print("=" * 70)
 fx_root = os.path.join(OLD, "results_fixed2000")
 fx = collections.defaultdict(lambda: collections.defaultdict(dict))
-for dname in sorted(os.listdir(fx_root)):
+fx_names = sorted(os.listdir(fx_root)) if os.path.isdir(fx_root) else []
+for dname in fx_names:
     dd = os.path.join(fx_root, dname)
     if not os.path.isdir(dd): continue
     shape, seed = dname.rsplit("_s", 1)

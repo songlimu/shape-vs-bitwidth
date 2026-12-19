@@ -7,9 +7,10 @@ import json
 import os
 import time
 
-BASE = r"D:\claude_shujv\小模型形状量化"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join(BASE, "runs_en")
 OUT = os.path.join(BASE, "logs", "lr2000_judge.md")
+os.makedirs(os.path.join(BASE, "logs"), exist_ok=True)
 
 SHAPES = ["e1_d11", "e1_d32", "e1_d96"]
 # mult -> run 名里的 tag（en_run.py：mult==1.0 无 tag）

@@ -4,13 +4,15 @@
 """
 import os
 import subprocess
+import sys
 import time
 
-BASE = r"D:\claude_shujv\小模型形状量化"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join(BASE, "runs_en")
-SRC = os.path.join(BASE, "src")
-PY = r"D:\Users\Lenovo\anaconda3\envs\deeplearning\python.exe"
+SRC = os.path.join(BASE, "code")
+PY = sys.executable
 OUT = os.path.join(BASE, "logs", "main_grid_done.log")
+os.makedirs(os.path.join(BASE, "logs"), exist_ok=True)
 
 SHAPES = ["e1_d11", "e1_d26", "e1_d32", "e1_d53", "e1_d96"]
 BUDGETS = [20, 80, 320, 1000, 2000]

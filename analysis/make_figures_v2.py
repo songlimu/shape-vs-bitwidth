@@ -1,5 +1,5 @@
 ﻿# -*- coding: utf-8 -*-
-"""Paper figures v2 (agreed口径, 2026-12-18). Reads the 2026-12-18 material pack."""
+"""Paper figures v2 (2026-12-18). Reads data/eval_summary_all.json and analysis_results.json."""
 import collections
 import json
 import math
@@ -11,12 +11,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(os.path.dirname(HERE), "figures")
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, "figures")
 os.makedirs(OUT, exist_ok=True)
 
-PACK = r"D:\claude_shujv\小模型形状量化\论文材料_20261218"
-DATA = os.path.join(PACK, "01_合并评测数据", "eval_summary_all.json")
-RES = os.path.join(PACK, "03_分析结果", "analysis_results.json")
+DATA = os.path.join(ROOT, "data", "eval_summary_all.json")
+RES = os.path.join(HERE, "analysis_results.json")
 
 raw = json.load(open(DATA, encoding="utf-8"))
 res = json.load(open(RES, encoding="utf-8"))
@@ -108,7 +108,7 @@ ax.legend(fontsize=8, frameon=False)
 ax.grid(alpha=0.3)
 fig.suptitle("Ratio of shape effect to bit-width effect at 2000 bytes/param (row quantisation, 3 seeds)", fontsize=10)
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig1_R_vs_scale.png"), dpi=300)
+fig.savefig(os.path.join(OUT, "fig1_R_vs_scale.png"), dpi=600)
 plt.close(fig)
 print("fig1 done")
 print("R_match3:", {TIER_LAB[t]: round(m3[t]["R"], 4) for t in tiers})
@@ -150,7 +150,7 @@ axes[2].set_title("(c) Ratio")
 axes[2].legend(fontsize=7, frameon=False, loc="upper right")
 fig.suptitle("Effect sizes vs training budget (row quantisation; ladder = pre-specified 3 shapes per tier)", fontsize=10)
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig2_effects_vs_budget.png"), dpi=300)
+fig.savefig(os.path.join(OUT, "fig2_effects_vs_budget.png"), dpi=600)
 plt.close(fig)
 print("fig2 done")
 
@@ -174,7 +174,7 @@ for ax, tier in zip(axes, tiers):
     ax.grid(axis="y", alpha=0.3)
 fig.suptitle("Shape ranking at 2000 bytes/param (mean of 3 seeds; error bars = 1 s.d. across seeds)", fontsize=10)
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig3_shape_ranking_2000.png"), dpi=300)
+fig.savefig(os.path.join(OUT, "fig3_shape_ranking_2000.png"), dpi=600)
 plt.close(fig)
 print("fig3 done")
 
@@ -227,7 +227,7 @@ for k in key_pts:
 axes[1].legend(fontsize=6.5, loc="lower left", framealpha=0.9)
 fig.suptitle("Size-loss Pareto frontier at 2000 bytes/param (row quantisation, 3-seed means)", fontsize=10)
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig4_pareto_frontier.png"), dpi=300)
+fig.savefig(os.path.join(OUT, "fig4_pareto_frontier.png"), dpi=600)
 plt.close(fig)
 print("fig4 done")
 print("frontier:", [(round(p[0], 3), round(p[1], 4), p[2]) for p in front])

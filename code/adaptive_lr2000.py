@@ -6,13 +6,15 @@
 import json
 import os
 import subprocess
+import sys
 import time
 
-BASE = r"D:\claude_shujv\小模型形状量化"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join(BASE, "runs_en")
-SRC = os.path.join(BASE, "src")
-PY = r"D:\Users\Lenovo\anaconda3\envs\deeplearning\python.exe"
+SRC = os.path.join(BASE, "code")
+PY = sys.executable
 OUT = os.path.join(BASE, "logs", "lr2000_adaptive.log")
+os.makedirs(os.path.join(BASE, "logs"), exist_ok=True)
 
 
 def final_val(run):
